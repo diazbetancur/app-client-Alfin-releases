@@ -45,49 +45,77 @@ Esto es lo que está construido y funcionando:
 - **Entrar** con el correo y la contraseña que registraste.
 - **Seguir dentro** al cerrar y volver a abrir la aplicación, sin escribir la
   contraseña otra vez.
+- **Inicio**: un resumen de tus créditos vigentes —los que estás pagando—, con
+  un botón para ver todos tus créditos.
+- **Mis créditos**: la lista de todos tus créditos, con el producto, el número,
+  la fecha, el monto y el estado de cada uno. Desliza la lista hacia abajo para
+  actualizarla. Toca un crédito para ver su detalle.
 - **Ver tu perfil**: nombre, documento, correo y teléfono. Es solo de consulta,
   no se puede editar.
+- **Pedir el cambio de contraseña** desde "¿Olvidaste tu contraseña?": la
+  aplicación envía la solicitud y el correo llega. **El enlace del correo todavía
+  no funciona** (ver más abajo).
 - **Cerrar sesión**, con su confirmación antes.
 
-## Qué todavía no está construido
+## Lo que "Mis créditos" y el inicio NO muestran, y por qué
 
-**"Mis créditos" y el panel de inicio.** Las dos pantallas existen pero avisan de
-que la información aún no está disponible.
+**No muestran cuánto debes, ni tus cuotas, ni la fecha de tu próximo pago.**
 
-No es un descuido ni una pantalla a medias. La razón:
+No es una pantalla a medias. El sistema de ALFIN, cuando la aplicación le pide
+tus créditos, **solo entrega** el número, el estado, una fecha, el producto y el
+monto con el que se otorgó cada crédito. **No entrega el saldo pendiente, ni las
+cuotas, ni las fechas de pago, ni los pagos que ya hiciste** —ni siquiera de un
+crédito ya pagado—. La aplicación no puede mostrar lo que el sistema no le da, y
+calcularlo por su cuenta sería inventarlo.
 
-> Para mostrar un crédito hay que saber exactamente cómo llegan sus datos: cómo
-> se llama cada dato, en qué formato viene la fecha, cómo se escribe el monto,
-> qué valores puede tener el estado. **El servicio que entrega los créditos se
-> probó y respondió sin ningún crédito dentro**, así que esa información no se
-> ha podido ver todavía.
->
-> Construirlo ahora significaría adivinar esos nombres y formatos. Si se
-> adivinan mal, la pantalla muestra datos equivocados —un saldo que no es, una
-> fecha corrida— y eso es peor que no mostrar nada, porque parece correcto.
+Por eso:
 
-**Se construye en cuanto haya una cuenta de prueba que tenga al menos un
-crédito.** Es lo único que falta: con un crédito real que mirar, se ve cómo
-llegan los datos y se hace la pantalla.
+- El importe que ves es el **monto del crédito**, y así está rotulado. **No es lo
+  que debes.**
+- El inicio **no muestra ningún total**: sumar montos y ponerlo arriba se leería
+  como "lo que debes", y no lo es.
+- En el detalle de cada crédito hay un aviso, **"Pagos de tu crédito"**, que lo
+  explica y dice que tu agencia te puede dar esa información.
+- **No hay pestaña de movimientos** en el detalle. Sin pagos que mostrar, sería
+  una pestaña vacía para siempre.
+
+Esto ya se pidió al equipo del sistema. Cuando lo entregue, se añade a la
+aplicación.
 
 ## Qué no depende de la aplicación
 
 Estas funciones no existen todavía **en el sistema**, no en la aplicación. No se
 muestran porque no habría nada detrás:
 
+- **Saldo, cuotas y pagos de tus créditos** (ver el apartado anterior).
 - **Actualizar tus datos de contacto** (teléfono, dirección, correo).
-- **Ver el historial de pagos**: se puede consultar el saldo, pero no el detalle
-  de lo que ya se pagó.
 - **Solicitar un crédito nuevo** desde la aplicación.
 - **Promociones.**
 - **Cerrar sesión en el servidor**: al cerrar sesión se borran los datos del
   teléfono, que es lo que se puede hacer desde aquí.
 
-## Antes de reportar: dos cosas que son así a propósito
+Y una que existe pero **está rota en el sistema**:
 
-Estas dos llaman la atención y **no son fallos**. Si las reportas, nadie va a
-poder arreglarlas, porque están bien como están:
+- **El enlace para cambiar la contraseña.** La aplicación envía la solicitud y el
+  correo llega, pero el enlace del correo apunta a una dirección interna del
+  servidor y **no abre nada** en el teléfono. Es una configuración del sistema,
+  no de la aplicación, y ya está reportada. Cuando se corrija, funcionará con esta
+  misma versión, sin instalar nada nuevo.
 
+## Antes de reportar: cosas que son así a propósito
+
+Estas llaman la atención y **no son fallos**. Si las reportas, nadie va a poder
+arreglarlas, porque están bien como están:
+
+- **No se ve el saldo, ni las cuotas, ni la próxima fecha de pago.** El sistema no
+  los entrega (ver arriba).
+- **Algunos créditos dicen "Sin número asignado".** El sistema todavía no les ha
+  dado número. Pasa también con créditos que ya avanzaron de estado.
+- **"Verificado" no quiere decir "aprobado".** Los nombres de los estados vienen
+  del sistema tal cual. "Verificado" solo significa que la solicitud pasó la
+  verificación; todavía puede no desembolsarse.
+- **El enlace del correo para cambiar la contraseña no abre.** Es del sistema
+  (ver arriba).
 - **El registro no pide teléfono ni dirección.** No es un campo que se haya
   olvidado: el servicio que crea la cuenta no recibe esos datos, así que pedirlos
   sería pedir algo que después se pierde.
