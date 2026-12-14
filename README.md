@@ -50,6 +50,9 @@ Esto es lo que está construido y funcionando:
 - **Mis créditos**: la lista de todos tus créditos, con el producto, el número,
   la fecha, el monto y el estado de cada uno. Desliza la lista hacia abajo para
   actualizarla. Toca un crédito para ver su detalle.
+- **Detalle del crédito** *(nuevo en 1.2.0, sin comprobar todavía en un
+  teléfono)*: **"Para cancelar el crédito hoy"**, **"Vencido a la fecha"**, la
+  **próxima cuota** y, debajo, los **"Movimientos"**: los pagos registrados.
 - **Ver tu perfil**: nombre, documento, correo y teléfono. Es solo de consulta,
   no se puede editar.
 - **Pedir el cambio de contraseña** desde "¿Olvidaste tu contraseña?": la
@@ -57,37 +60,33 @@ Esto es lo que está construido y funcionando:
   no funciona** (ver más abajo).
 - **Cerrar sesión**, con su confirmación antes.
 
-## Lo que "Mis créditos" y el inicio NO muestran, y por qué
+## Las cifras de pago del detalle: sin comprobar y por confirmar
 
-**No muestran cuánto debes, ni tus cuotas, ni la fecha de tu próximo pago.**
+Desde la versión 1.2.0, el detalle de cada crédito muestra **"Para cancelar el
+crédito hoy"**, **"Vencido a la fecha"**, la próxima cuota y los movimientos.
+Dos cosas que hay que saber al probarlo:
 
-No es una pantalla a medias. El sistema de ALFIN, cuando la aplicación le pide
-tus créditos, **solo entrega** el número, el estado, una fecha, el producto y el
-monto con el que se otorgó cada crédito. **No entrega el saldo pendiente, ni las
-cuotas, ni las fechas de pago, ni los pagos que ya hiciste** —ni siquiera de un
-crédito ya pagado—. La aplicación no puede mostrar lo que el sistema no le da, y
-calcularlo por su cuenta sería inventarlo.
+- **Nadie lo ha visto funcionar todavía en un teléfono.** Sale de dos servicios
+  que el equipo del sistema habilitó el 26 de noviembre, y se construyó a partir
+  de su descripción por escrito. Si algo dice "No disponible" o da error en un
+  crédito que estás pagando, repórtalo.
+- **Qué significa cada cifra es una interpretación nuestra**, pendiente de
+  confirmar con el equipo del sistema. Si una cifra no cuadra con lo que sabes
+  del crédito, repórtalo, y no se la enseñes a un cliente real como definitiva.
 
-Por eso:
+Lo que sigue igual:
 
-- El importe que ves es el **monto del crédito**, y así está rotulado. **No es lo
-  que debes.**
+- En **"Mis créditos"**, el importe de cada crédito es el **monto del crédito**,
+  y así está rotulado. **No es lo que debes.** Las cifras de pago solo están en
+  el detalle.
 - El inicio **no muestra ningún total**: sumar montos y ponerlo arriba se leería
   como "lo que debes", y no lo es.
-- En el detalle de cada crédito hay un aviso, **"Pagos de tu crédito"**, que lo
-  explica y dice que tu agencia te puede dar esa información.
-- **No hay pestaña de movimientos** en el detalle. Sin pagos que mostrar, sería
-  una pestaña vacía para siempre.
-
-Esto ya se pidió al equipo del sistema. Cuando lo entregue, se añade a la
-aplicación.
 
 ## Qué no depende de la aplicación
 
 Estas funciones no existen todavía **en el sistema**, no en la aplicación. No se
 muestran porque no habría nada detrás:
 
-- **Saldo, cuotas y pagos de tus créditos** (ver el apartado anterior).
 - **Actualizar tus datos de contacto** (teléfono, dirección, correo).
 - **Solicitar un crédito nuevo** desde la aplicación.
 - **Promociones.**
@@ -107,8 +106,10 @@ Y una que existe pero **está rota en el sistema**:
 Estas llaman la atención y **no son fallos**. Si las reportas, nadie va a poder
 arreglarlas, porque están bien como están:
 
-- **No se ve el saldo, ni las cuotas, ni la próxima fecha de pago.** El sistema no
-  los entrega (ver arriba).
+- **"Vencido a la fecha" dice L 0.00.** En un crédito que estás pagando, quiere
+  decir que estás al día. No es un dato que falte.
+- **Un crédito ya pagado no muestra cifras**, solo "Este crédito ya está
+  pagado".
 - **Algunos créditos dicen "Sin número asignado".** El sistema todavía no les ha
   dado número. Pasa también con créditos que ya avanzaron de estado.
 - **"Verificado" no quiere decir "aprobado".** Los nombres de los estados vienen
@@ -148,4 +149,5 @@ pasara** y **qué pasó**. Una captura de pantalla vale por media explicación.
 4. Se instala junto al resto de aplicaciones, con su propio icono.
 
 Si ya tenías una versión anterior instalada, esta se instala encima y conserva
-la sesión.
+la sesión. Si el teléfono se niega, desinstala la anterior, vuelve a intentarlo
+y avísanos.
